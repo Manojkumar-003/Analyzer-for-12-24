@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,971 +7,924 @@
 
 <style>
 :root {
-  --bg:#101216;
-  --panel:#1a1d23;
-  --panel2:#242831;
-  --border:#343943;
-  --text:#f4f4f4;
-  --muted:#999faa;
-  --green:#16834a;
-  --green-light:#35c779;
+  --bg: #101216;
+  --panel: #191d24;
+  --panel2: #222832;
+  --border: #303743;
+  --text: #f1f3f5;
+  --muted: #9aa4b2;
+  --accent: #6ea8fe;
+  --green: #39c98a;
+  --red: #ff6b6b;
+  --fire: #ff9f43;
 }
 
-* { box-sizing:border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+  margin: 0;
+  padding: 18px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
 }
 
 header {
-  background:#181b21;
-  border-bottom:1px solid var(--border);
-  padding:15px;
-  display:flex;
-  align-items:center;
-  gap:12px;
-  position:sticky;
-  top:0;
-  z-index:10;
+  margin-bottom: 20px;
 }
 
-header h1 {
-  font-size:19px;
-  margin:0;
-  flex:1;
+h1 {
+  font-size: 25px;
+  margin: 0 0 7px;
 }
 
-header button {
-  background:var(--panel2);
-  border:1px solid var(--border);
-  color:white;
-  padding:9px 13px;
-  border-radius:8px;
-}
-
-main {
-  max-width:1100px;
-  margin:auto;
-  padding:16px;
-}
-
-.page { display:none; }
-.page.active { display:block; }
-
-.welcome {
-  margin:10px 0 22px;
-}
-
-.welcome h2 {
-  font-size:25px;
-  margin:0 0 7px;
-}
-
-.muted {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.5;
+.subtitle {
+  color: var(--muted);
+  font-size: 13px;
 }
 
 .stats {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin:18px 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 18px 0;
 }
 
-.stat-card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:15px;
-  border-radius:11px;
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 13px;
+  border-radius: 12px;
 }
 
-.stat-card strong {
-  display:block;
-  font-size:24px;
-  margin-top:7px;
+.stat strong {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 5px;
+}
+
+.stat span {
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .dashboard-grid {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-  margin-top:15px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .dashboard-card {
-  background:var(--panel);
-  border:1px solid var(--border);
-  padding:16px 13px;
-  border-radius:12px;
-  color:white;
-  text-align:left;
-  min-height:125px;
-  cursor:pointer;
-  transition:.15s;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 17px 12px;
+  min-height: 100px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: bold;
+  transition: 0.15s;
 }
 
 .dashboard-card:active {
-  transform:scale(.97);
-}
-
-.dashboard-card .symbol {
-  font-size:25px;
-  display:block;
-  margin-bottom:13px;
-}
-
-.dashboard-card strong {
-  display:block;
-  font-size:14px;
-  margin-bottom:6px;
+  transform: scale(0.98);
 }
 
 .dashboard-card small {
-  color:var(--muted);
-  font-size:11px;
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: normal;
+  margin-top: 9px;
 }
 
-.section-title {
-  font-size:21px;
-  margin:5px 0;
+.page {
+  display: none;
 }
 
-.panel {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:15px;
-  margin:15px 0;
+.page.active {
+  display: block;
 }
 
-.number-keypad {
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:7px;
-  margin:15px 0;
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.number-keypad button {
-  padding:12px 3px;
-  background:var(--panel2);
-  color:white;
-  border:1px solid var(--border);
-  border-radius:7px;
-  font-size:14px;
+.back-btn, .action-btn {
+  border: 1px solid var(--border);
+  background: var(--panel2);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-.number-keypad button.selected {
-  background:var(--green);
-  border-color:var(--green);
+.section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 15px;
 }
 
-.action {
-  background:var(--green);
-  color:white;
-  border:0;
-  border-radius:7px;
-  padding:11px 14px;
-  margin:4px 3px 4px 0;
-  cursor:pointer;
+.section h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
 }
 
-.action.secondary { background:#383d47; }
-.action.danger { background:#873939; }
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.key {
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 13px 4px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.key.selected {
+  background: var(--accent);
+  color: #101216;
+  border-color: var(--accent);
+}
 
 textarea {
-  width:100%;
-  min-height:120px;
-  background:#111419;
-  color:white;
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:12px;
-  font-family:monospace;
-  resize:vertical;
-  margin:10px 0;
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  background: #11151b;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  font-family: monospace;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.status {
-  font-size:13px;
-  color:var(--green-light);
-  min-height:18px;
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
 }
 
-.status.error { color:#ff7777; }
+.primary {
+  background: var(--accent);
+  color: #101216;
+  border: none;
+  font-weight: bold;
+}
 
-.table-scroll {
-  overflow-x:auto;
-  width:100%;
-  margin-top:14px;
-  padding-bottom:5px;
+.danger {
+  background: #44252a;
+  color: #ff9b9b;
+  border: 1px solid #66343b;
+}
+
+.message {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 10px;
+  white-space: pre-wrap;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  width: 100%;
 }
 
 table {
-  border-collapse:separate;
-  border-spacing:3px;
-  width:max-content;
-  min-width:100%;
-  font-size:12px;
+  border-collapse: separate;
+  border-spacing: 3px;
+  width: max-content;
+  min-width: 100%;
+  font-size: 12px;
 }
 
-th,td {
-  min-width:32px;
-  padding:9px 7px;
-  text-align:center;
-  white-space:nowrap;
-  border-radius:4px;
+th, td {
+  text-align: center;
+  padding: 9px 7px;
+  border-radius: 5px;
+  min-width: 30px;
 }
 
 th {
-  background:#30343d;
-  color:#c4c8d0;
+  background: var(--panel2);
+  color: var(--muted);
+  font-weight: bold;
 }
 
 td {
-  background:#272b33;
+  background: #11151b;
 }
 
 td.drawn {
-  background:#16834a;
-  color:white;
+  background: #315d8c;
+  color: white;
+  font-weight: bold;
 }
 
 td.not-drawn {
-  color:#777d87;
+  color: #59616d;
+  background: #171b21;
 }
 
-td.result {
-  background:#303741;
-  font-weight:bold;
+td.hit {
+  background: #8a5b25;
+  color: white;
+  font-weight: bold;
 }
 
-td.fire-cell {
-  background:#16834a;
-  animation:firePulse 1s infinite alternate;
-}
-
-.fire-icon {
-  display:inline-block;
-  animation:fireMove .8s infinite alternate;
+td.fire {
+  background: #753b20;
+  color: #ffd08a;
+  font-weight: bold;
+  animation: firePulse 1s infinite alternate;
 }
 
 @keyframes firePulse {
-  from { box-shadow:inset 0 0 2px #ffb347; }
-  to { box-shadow:inset 0 0 12px #ff7b00; }
-}
-
-@keyframes fireMove {
-  from {transform:translateY(1px) scale(.95);}
-  to {transform:translateY(-2px) scale(1.12);}
+  from { box-shadow: inset 0 0 0 1px #b85b20; }
+  to { box-shadow: inset 0 0 8px 2px #ff9f43; }
 }
 
 .empty {
-  color:var(--muted);
-  padding:20px;
-  text-align:center;
+  color: var(--muted);
+  padding: 20px;
+  text-align: center;
 }
 
-hr {
-  border:0;
-  border-top:1px solid var(--border);
-  margin:20px 0;
+.note {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 10px;
+  line-height: 1.5;
 }
 
-@media(min-width:650px) {
-  .dashboard-grid { grid-template-columns:repeat(3,1fr); }
-  .number-keypad { grid-template-columns:repeat(12,1fr); }
-  .stats { grid-template-columns:repeat(3,1fr); }
+@media (min-width: 700px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .keypad {
+    grid-template-columns: repeat(8, 1fr);
+  }
 }
 </style>
 </head>
 
 <body>
-
-<header>
-  <button id="backButton" onclick="goHome()" style="display:none">
-    ← Back
-  </button>
-  <h1>12×24 Analyzer</h1>
-  <span style="font-size:12px;color:#999">WEB</span>
-</header>
-
-<main>
+<div class="container">
 
 <!-- HOME -->
-
-<section class="page active" id="homePage">
-
-  <div class="welcome">
-    <h2>Dashboard</h2>
-    <p class="muted">Historical analysis workspace</p>
-  </div>
+<section id="homePage" class="page active">
+  <header>
+    <h1>12×24 Analyzer</h1>
+    <div class="subtitle">Historical data and statistical visualisation</div>
+  </header>
 
   <div class="stats">
-    <div class="stat-card">
-      <span class="muted">Total Draws</span>
-      <strong id="homeTotal">0</strong>
+    <div class="stat">
+      <strong id="totalDraws">0</strong>
+      <span>Total draws</span>
     </div>
-
-    <div class="stat-card">
-      <span class="muted">Numbers Per Draw</span>
-      <strong>12 / 24</strong>
+    <div class="stat">
+      <strong id="latestDraw">—</strong>
+      <span>Latest draw</span>
     </div>
-
-    <div class="stat-card">
-      <span class="muted">Analysis Modules</span>
-      <strong>05</strong>
+    <div class="stat">
+      <strong id="lastSaved">—</strong>
+      <span>Database status</span>
     </div>
   </div>
 
-  <h3>Analysis Dashboards</h3>
-
   <div class="dashboard-grid">
-
-    <button class="dashboard-card" onclick="openPage('divPage','Dashboard 01')">
-      <span class="symbol">➗</span>
-      <strong>01. Divisibility</strong>
-      <small>Divisibility analysis</small>
+    <button class="dashboard-card" onclick="openPage('inputPage')">
+      01 · Historical Data
+      <small>Add and manage draws</small>
     </button>
 
-    <button class="dashboard-card" onclick="openPage('oddPage','Dashboard 02')">
-      <span class="symbol">⚖️</span>
-      <strong>02. Odd & Even</strong>
-      <small>Odd and even distribution</small>
-    </button>
-
-    <button class="dashboard-card" onclick="openPage('extremePage','Dashboard 03')">
-      <span class="symbol">↕️</span>
-      <strong>03. Lowest & Highest</strong>
-      <small>Extreme number analysis</small>
-    </button>
-
-    <button class="dashboard-card" onclick="openPage('sumPage','Dashboard 04')">
-      <span class="symbol">∑</span>
-      <strong>04. Sum Analysis</strong>
-      <small>Lowest + highest</small>
-    </button>
-
-    <button class="dashboard-card" onclick="openPage('streakPage','Dashboard 05')">
-      <span class="symbol">🔥</span>
-      <strong>05. Streaks</strong>
+    <button class="dashboard-card" onclick="openPage('streakPage')">
+      02 · Streaks
       <small>Consecutive appearances</small>
     </button>
 
-    <button class="dashboard-card" onclick="openPage('inputPage','Historical Data')">
-      <span class="symbol">▦</span>
-      <strong>Historical Data</strong>
-      <small>Input and manage draws</small>
+    <button class="dashboard-card" onclick="openPage('oddEvenPage')">
+      03 · Odd & Even
+      <small>Odd and even distribution</small>
     </button>
 
+    <button class="dashboard-card" onclick="openPage('divPage')">
+      04 · Divisibility
+      <small>Divisibility analysis</small>
+    </button>
+
+    <button class="dashboard-card" onclick="openPage('lowHighPage')">
+      05 · Lowest & Highest
+      <small>Lowest and highest numbers</small>
+    </button>
+
+    <button class="dashboard-card" onclick="openPage('sumPage')">
+      06 · Sum Analysis
+      <small>Sum of selected numbers</small>
+    </button>
   </div>
 </section>
-
 
 <!-- INPUT PAGE -->
-
-<section class="page" id="inputPage">
-
-  <h2 class="section-title">Historical Data</h2>
-  <p class="muted">Add individual draws or paste multiple draws together.</p>
-
-  <div class="panel">
-    <h3>Number Keypad</h3>
-
-    <p>Selected: <strong id="selectedCount">0 / 12</strong></p>
-
-    <div class="number-keypad" id="numberKeypad"></div>
-
-    <button class="action" onclick="addKeypadDraw()">Add Draw</button>
-    <button class="action secondary" onclick="clearKeypad()">Clear</button>
-
-    <hr>
-
-    <h3>Multiple Draw Input</h3>
-
-    <p class="muted">
-      One draw per line. Separate numbers with spaces or commas.
-    </p>
-
-    <textarea id="bulkInput" placeholder="1, 2, 5, 6, 7, 10, 12, 13, 15, 19, 20, 21
-1, 3, 5, 8, 9, 10, 17, 18, 19, 20, 23, 24"></textarea>
-
-    <button class="action" onclick="addBulkDraws()">Add Multiple Draws</button>
-    <button class="action secondary" onclick="clearBulkInput()">Clear Text</button>
-
-    <p id="inputStatus" class="status">Ready for input.</p>
+<section id="inputPage" class="page">
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <h2>Historical Data</h2>
   </div>
 
-  <div class="panel">
-    <h3>Database Management</h3>
-    <p class="muted">Saved draws: <strong id="inputTotal">0</strong></p>
-    <button class="action danger" onclick="clearHistory()">Clear All History</button>
+  <div class="section">
+    <h3>Number keypad</h3>
+    <div id="selectedCount" class="note">Selected: 0 / 12</div>
+    <div class="keypad" id="keypad"></div>
+
+    <div class="button-row">
+      <button class="action-btn primary" onclick="addKeypadDraw()">Add Draw</button>
+      <button class="action-btn" onclick="clearKeypad()">Clear Keypad</button>
+    </div>
+    <div id="keypadMessage" class="message"></div>
   </div>
 
-</section>
+  <div class="section">
+    <h3>Paste multiple draws</h3>
+    <div class="note">
+      Enter one draw per line. Each draw must contain 12 unique numbers from 1 to 24.
+      The first line is treated as the newest draw.
+    </div>
 
+    <textarea id="bulkInput" placeholder="1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12&#10;2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13"></textarea>
 
-<!-- DASHBOARD 01 -->
+    <div class="button-row">
+      <button class="action-btn primary" onclick="addBulkDraws()">Add Draws</button>
+      <button class="action-btn" onclick="clearBulkInput()">Clear Text</button>
+    </div>
+    <div id="bulkMessage" class="message"></div>
+  </div>
 
-<section class="page" id="divPage">
-  <h2 class="section-title">01. Divisibility Analysis</h2>
-  <p class="muted">Divisors: 8, 9, 10, 11 and 12.</p>
-  <p class="muted">🔥 = no selected number is divisible by the divisor.</p>
-  <div class="table-scroll">
-    <table id="divTable"></table>
+  <div class="section">
+    <h3>Saved historical draws</h3>
+    <div class="note">Newest draw appears first.</div>
+    <div id="inputHistory"></div>
+    <div class="button-row">
+      <button class="action-btn danger" onclick="clearAllHistory()">Clear All History</button>
+    </div>
   </div>
 </section>
 
-
-<!-- DASHBOARD 02 -->
-
-<section class="page" id="oddPage">
-  <h2 class="section-title">02. Odd & Even Analysis</h2>
-  <p class="muted">Number of odd and even selected numbers in each draw.</p>
-  <div class="table-scroll">
-    <table id="oddTable"></table>
+<!-- STREAK PAGE -->
+<section id="streakPage" class="page">
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <h2>Streaks</h2>
+  </div>
+  <div class="section">
+    <h3>Historical appearance streaks</h3>
+    <div class="note">Fire animation marks consecutive draws in which the number appeared.</div>
+    <div id="streakTable"></div>
   </div>
 </section>
 
-
-<!-- DASHBOARD 03 -->
-
-<section class="page" id="extremePage">
-  <h2 class="section-title">03. Lowest & Highest</h2>
-  <p class="muted">Smallest and largest selected number, including parity.</p>
-  <div class="table-scroll">
-    <table id="extremeTable"></table>
+<!-- ODD EVEN PAGE -->
+<section id="oddEvenPage" class="page">
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <h2>Odd & Even</h2>
+  </div>
+  <div class="section">
+    <h3>Odd and even numbers in each draw</h3>
+    <div id="oddEvenTable"></div>
   </div>
 </section>
 
-
-<!-- DASHBOARD 04 -->
-
-<section class="page" id="sumPage">
-  <h2 class="section-title">04. Lowest + Highest Sum</h2>
-  <p class="muted">Sum of the lowest and highest selected numbers.</p>
-  <div class="table-scroll">
-    <table id="sumTable"></table>
+<!-- DIVISIBILITY PAGE -->
+<section id="divPage" class="page">
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <h2>Divisibility</h2>
+  </div>
+  <div class="section">
+    <h3>Divisibility grid</h3>
+    <div class="note">
+      Highlighted cells are selected numbers divisible by the column's divisor.
+      Divisors shown: 8, 9, 10, 11 and 12.
+    </div>
+    <div id="divTable"></div>
   </div>
 </section>
 
-
-<!-- DASHBOARD 05 -->
-
-<section class="page" id="streakPage">
-  <h2 class="section-title">05. Number Appearance & Streaks</h2>
-  <p class="muted">
-    Fire marks every cell belonging to a run of at least two consecutive
-    draws containing the same number.
-  </p>
-  <div class="table-scroll">
-    <table id="streakTable"></table>
+<!-- LOW HIGH PAGE -->
+<section id="lowHighPage" class="page">
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <h2>Lowest & Highest</h2>
+  </div>
+  <div class="section">
+    <h3>Lowest and highest selected numbers</h3>
+    <div id="lowHighTable"></div>
   </div>
 </section>
 
-</main>
+<!-- SUM PAGE -->
+<section id="sumPage" class="page">
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <h2>Sum Analysis</h2>
+  </div>
+  <div class="section">
+    <h3>Sum of the 12 selected numbers</h3>
+    <div id="sumTable"></div>
+  </div>
+</section>
 
+</div>
 
 <script>
+"use strict";
 
-// =====================================
-// NAVIGATION
-// =====================================
-
-function openPage(pageId, title) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  document.getElementById(pageId).classList.add("active");
-
-  document.getElementById("backButton").style.display = "block";
-
-  document.querySelector("header h1").textContent =
-    title === "Dashboard" ? "12×24 Analyzer" : title;
-
-  window.scrollTo(0,0);
-}
-
-function goHome() {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
-  });
-
-  document.getElementById("homePage").classList.add("active");
-
-  document.getElementById("backButton").style.display = "none";
-  document.querySelector("header h1").textContent = "12×24 Analyzer";
-
-  window.scrollTo(0,0);
-}
-
-
-// =====================================
-// DATABASE
-// =====================================
-
+/* DATABASE */
 const STORAGE_KEY = "condition1_number_history";
 
-function validateDraw(draw) {
+let historicalDraws = [];
+let keypadSelection = new Set();
+
+function validDraw(draw) {
   return Array.isArray(draw) &&
     draw.length === 12 &&
     draw.every(n => Number.isInteger(n) && n >= 1 && n <= 24) &&
     new Set(draw).size === 12;
 }
 
-function loadHistory() {
+function readDatabase() {
   try {
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
 
-    if (!Array.isArray(data)) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
 
-    return data.filter(validateDraw);
-  } catch {
+    return parsed
+      .filter(validDraw)
+      .map(draw => [...draw]);
+  } catch (error) {
+    console.error("Could not read database:", error);
     return [];
   }
 }
 
-let historicalDraws = loadHistory();
-
-function saveHistory() {
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(historicalDraws));
+function saveDatabase() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(historicalDraws));
+    return true;
+  } catch (error) {
+    alert("Could not save data. Check your browser storage.");
+    console.error(error);
+    return false;
+  }
 }
 
+function refreshDatabase() {
+  historicalDraws = readDatabase();
+}
 
-// =====================================
-// INPUT
-// =====================================
+function addNewDraw(draw) {
+  if (!validDraw(draw)) return false;
 
-let selectedNumbers = new Set();
+  // Newest draw is always stored at the beginning.
+  historicalDraws.unshift([...draw].sort((a, b) => a - b));
 
-function createKeypad() {
-  const keypad = document.getElementById("numberKeypad");
+  if (!saveDatabase()) {
+    historicalDraws.shift();
+    return false;
+  }
 
-  for (let n=1;n<=24;n++) {
+  renderAll();
+  return true;
+}
+
+/* NAVIGATION */
+function hideAllPages() {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+}
+
+function openPage(pageId) {
+  refreshDatabase();
+  renderAll();
+  hideAllPages();
+
+  const page = document.getElementById(pageId);
+  if (page) page.classList.add("active");
+}
+
+function goHome() {
+  refreshDatabase();
+  renderAll();
+  hideAllPages();
+  document.getElementById("homePage").classList.add("active");
+}
+
+/* KEYPAD */
+function renderKeypad() {
+  const keypad = document.getElementById("keypad");
+  keypad.innerHTML = "";
+
+  for (let n = 1; n <= 24; n++) {
     const button = document.createElement("button");
+    button.className = "key" + (keypadSelection.has(n) ? " selected" : "");
+    button.textContent = n;
 
-    button.textContent=n;
-    button.type="button";
-
-    button.onclick=()=>{
-      if(selectedNumbers.has(n)) {
-        selectedNumbers.delete(n);
-        button.classList.remove("selected");
+    button.addEventListener("click", () => {
+      if (keypadSelection.has(n)) {
+        keypadSelection.delete(n);
       } else {
-        if(selectedNumbers.size>=12) {
-          statusMessage("Only 12 numbers allowed.",true);
+        if (keypadSelection.size >= 12) {
+          document.getElementById("keypadMessage").textContent =
+            "You can select only 12 numbers.";
           return;
         }
-
-        selectedNumbers.add(n);
-        button.classList.add("selected");
+        keypadSelection.add(n);
       }
 
-      updateSelectedCount();
-    };
+      document.getElementById("keypadMessage").textContent = "";
+      renderKeypad();
+    });
 
     keypad.appendChild(button);
   }
-}
 
-function updateSelectedCount() {
   document.getElementById("selectedCount").textContent =
-    selectedNumbers.size+" / 12";
+    `Selected: ${keypadSelection.size} / 12`;
 }
 
 function clearKeypad() {
-  selectedNumbers.clear();
-
-  document.querySelectorAll("#numberKeypad button")
-    .forEach(b=>b.classList.remove("selected"));
-
-  updateSelectedCount();
+  keypadSelection.clear();
+  document.getElementById("keypadMessage").textContent = "";
+  renderKeypad();
 }
 
 function addKeypadDraw() {
-  if(selectedNumbers.size!==12) {
-    statusMessage("Select exactly 12 numbers.",true);
+  const draw = [...keypadSelection].sort((a, b) => a - b);
+
+  if (draw.length !== 12) {
+    document.getElementById("keypadMessage").textContent =
+      "Select exactly 12 numbers before adding the draw.";
     return;
   }
 
-  historicalDraws.push(
-    [...selectedNumbers].sort((a,b)=>a-b)
-  );
+  if (addNewDraw(draw)) {
+    clearKeypad();
+    document.getElementById("keypadMessage").textContent =
+      "Draw saved successfully.";
+  }
+}
 
-  saveHistory();
-  clearKeypad();
-  renderAll();
+/* BULK INPUT */
+function parseDrawLine(line) {
+  const trimmed = line.trim();
+  if (!trimmed) return null;
 
-  statusMessage("Draw added successfully.");
+  const parts = trimmed.split(/[\s,]+/);
+  if (parts.length !== 12) return null;
+
+  const numbers = parts.map(value => {
+    if (!/^\d+$/.test(value)) return NaN;
+    return Number(value);
+  });
+
+  if (!validDraw(numbers)) return null;
+
+  return numbers.sort((a, b) => a - b);
 }
 
 function addBulkDraws() {
-  const input=document.getElementById("bulkInput").value.trim();
+  const input = document.getElementById("bulkInput").value;
+  const lines = input.split(/\r?\n/);
 
-  if(!input) {
-    statusMessage("Enter your draws first.",true);
-    return;
-  }
+  const valid = [];
+  const invalidLines = [];
 
-  const lines=input.split(/\r?\n/).filter(x=>x.trim());
+  lines.forEach((line, index) => {
+    if (!line.trim()) return;
 
-  const valid=[];
-  const invalid=[];
-
-  lines.forEach((line,index)=>{
-    const numbers=line.trim()
-      .split(/[\s,]+/)
-      .filter(Boolean)
-      .map(Number);
-
-    if(validateDraw(numbers)) {
-      valid.push(numbers);
+    const draw = parseDrawLine(line);
+    if (draw) {
+      valid.push(draw);
     } else {
-      invalid.push(index+1);
+      invalidLines.push(index + 1);
     }
   });
 
-  if(!valid.length) {
-    statusMessage("No valid draws found.",true);
+  if (valid.length === 0) {
+    document.getElementById("bulkMessage").textContent =
+      "No valid draws found. Each line needs 12 unique numbers from 1 to 24.";
     return;
   }
 
-  historicalDraws.push(...valid);
+  // First pasted line is newest, so reverse before adding to the front.
+  const previous = [...historicalDraws];
+  historicalDraws = [...valid, ...previous];
 
-  saveHistory();
-  renderAll();
-
-  document.getElementById("bulkInput").value="";
-
-  let message=valid.length+" draw(s) added.";
-
-  if(invalid.length) {
-    message+=" Invalid lines skipped: "+invalid.join(", ");
+  if (!saveDatabase()) {
+    historicalDraws = previous;
+    return;
   }
 
-  statusMessage(message);
+  document.getElementById("bulkInput").value = "";
+  renderAll();
+
+  let message = `${valid.length} draw(s) saved successfully.`;
+  if (invalidLines.length) {
+    message += `\nInvalid line(s): ${invalidLines.join(", ")}`;
+  }
+
+  document.getElementById("bulkMessage").textContent = message;
 }
 
 function clearBulkInput() {
-  document.getElementById("bulkInput").value="";
+  document.getElementById("bulkInput").value = "";
+  document.getElementById("bulkMessage").textContent = "";
 }
 
-function statusMessage(message,error=false) {
-  const el=document.getElementById("inputStatus");
-  el.textContent=message;
-  el.className=error?"status error":"status";
-}
+/* CLEAR HISTORY */
+function clearAllHistory() {
+  if (!confirm("Are you sure you want to permanently clear all saved draws?")) {
+    return;
+  }
 
-function clearHistory() {
-  if(!confirm("Delete all historical draws?")) return;
+  const previous = historicalDraws;
+  historicalDraws = [];
 
-  historicalDraws=[];
-  saveHistory();
+  if (!saveDatabase()) {
+    historicalDraws = previous;
+    return;
+  }
+
   renderAll();
-
-  statusMessage("History cleared.");
 }
 
+/* TABLE HELPERS */
+function createTable(headers, rows) {
+  if (!rows.length) {
+    return '<div class="empty">No historical draws available.</div>';
+  }
 
-// =====================================
-// TABLE HELPERS
-// =====================================
+  let html = '<div class="table-wrap"><table><thead><tr>';
 
-function header(table,labels) {
-  const thead=document.createElement("thead");
-  const row=document.createElement("tr");
-
-  labels.forEach(label=>{
-    const th=document.createElement("th");
-    th.textContent=label;
-    row.appendChild(th);
+  headers.forEach(header => {
+    html += `<th>${escapeHTML(header)}</th>`;
   });
 
-  thead.appendChild(row);
-  table.appendChild(thead);
-}
+  html += "</tr></thead><tbody>";
 
-function cell(row,value,className="") {
-  const td=document.createElement("td");
-  td.textContent=value;
-
-  if(className) td.className=className;
-
-  row.appendChild(td);
-  return td;
-}
-
-function numberGrid(row,draw,streaks=null,index=-1) {
-  for(let n=1;n<=24;n++) {
-    const td=document.createElement("td");
-
-    if(draw.includes(n)) {
-      if(streaks && streaks[n][index]) {
-        td.className="fire-cell";
-
-        const fire=document.createElement("span");
-        fire.className="fire-icon";
-        fire.textContent="🔥";
-        td.appendChild(fire);
+  rows.forEach(row => {
+    html += "<tr>";
+    row.forEach(cell => {
+      if (typeof cell === "object" && cell !== null) {
+        html += `<td class="${escapeHTML(cell.className || "")}">${escapeHTML(cell.value)}</td>`;
       } else {
-        td.className="drawn";
-        td.textContent=n;
+        html += `<td>${escapeHTML(cell)}</td>`;
       }
-    } else {
-      td.className="not-drawn";
-      td.textContent=n;
+    });
+    html += "</tr>";
+  });
+
+  html += "</tbody></table></div>";
+  return html;
+}
+
+function escapeHTML(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function numberHeaders() {
+  return ["Draw", ...Array.from({length: 24}, (_, i) => i + 1)];
+}
+
+function drawGridRows(draws, mode) {
+  return draws.map((draw, index) => {
+    const row = [index + 1];
+
+    for (let n = 1; n <= 24; n++) {
+      const selected = draw.includes(n);
+      let className = selected ? "drawn" : "not-drawn";
+      let value = selected ? n : "·";
+
+      if (mode === "div" && selected &&
+          [8, 9, 10, 11, 12].some(d => n % d === 0)) {
+        className = "hit";
+      }
+
+      row.push({value, className});
     }
 
-    row.appendChild(td);
+    return row;
+  });
+}
+
+/* HOME AND INPUT HISTORY */
+function renderHome() {
+  document.getElementById("totalDraws").textContent =
+    historicalDraws.length;
+
+  document.getElementById("latestDraw").textContent =
+    historicalDraws.length ? historicalDraws[0].length : "—";
+
+  document.getElementById("lastSaved").textContent =
+    historicalDraws.length ? "Saved" : "Empty";
+}
+
+function renderInputHistory() {
+  const target = document.getElementById("inputHistory");
+
+  if (!historicalDraws.length) {
+    target.innerHTML = '<div class="empty">No draws saved yet.</div>';
+    return;
   }
-}
 
-function emptyTable(id) {
-  const table=document.getElementById(id);
-  table.innerHTML="";
-
-  const row=document.createElement("tr");
-  const td=document.createElement("td");
-
-  td.colSpan=30;
-  td.className="empty";
-  td.textContent="No historical draws available.";
-
-  row.appendChild(td);
-  table.appendChild(row);
-}
-
-
-// =====================================
-// DASHBOARD 01
-// =====================================
-
-function renderDivisibility() {
-  const table=document.getElementById("divTable");
-  table.innerHTML="";
-
-  if(!historicalDraws.length) return emptyTable("divTable");
-
-  header(table,[
-    "DRAW","÷ 8","÷ 9","÷ 10","÷ 11","÷ 12",
-    ...Array.from({length:24},(_,i)=>i+1)
+  const rows = historicalDraws.map((draw, index) => [
+    index + 1,
+    draw.join(", ")
   ]);
 
-  const tbody=document.createElement("tbody");
+  target.innerHTML = createTable(["Draw", "Selected numbers"], rows);
+}
 
-  historicalDraws.forEach((draw,i)=>{
-    const row=document.createElement("tr");
+/* STREAK DASHBOARD */
+function renderStreaks() {
+  // Stored newest first. Reverse to process oldest to newest.
+  const chronological = [...historicalDraws].reverse();
 
-    cell(row,i+1);
+  const streakByNumber = Array.from({length: 24}, () => []);
+  const currentRun = Array(25).fill(0);
 
-    [8,9,10,11,12].forEach(divisor=>{
-      const found=draw.some(n=>n%divisor===0);
-      cell(row,found?"":"🔥","result");
+  chronological.forEach(draw => {
+    for (let n = 1; n <= 24; n++) {
+      if (draw.includes(n)) {
+        currentRun[n]++;
+      } else {
+        currentRun[n] = 0;
+      }
+      streakByNumber[n - 1].push(currentRun[n]);
+    }
+  });
+
+  const rows = historicalDraws.map((draw, index) => {
+    const chronologicalIndex = chronological.length - 1 - index;
+    const row = [index + 1];
+
+    for (let n = 1; n <= 24; n++) {
+      const appeared = draw.includes(n);
+      const run = streakByNumber[n - 1][chronologicalIndex];
+
+      let className = "not-drawn";
+      let value = "·";
+
+      if (appeared) {
+        className = run >= 2 ? "fire" : "drawn";
+        value = run >= 2 ? `${run} 🔥` : "1";
+      }
+
+      row.push({value, className});
+    }
+
+    return row;
+  });
+
+  document.getElementById("streakTable").innerHTML =
+    createTable(numberHeaders(), rows);
+}
+
+/* ODD AND EVEN */
+function renderOddEven() {
+  const rows = historicalDraws.map((draw, index) => {
+    const odd = draw.filter(n => n % 2 !== 0).length;
+    const even = 12 - odd;
+
+    return [
+      index + 1,
+      odd,
+      even,
+      `${odd} : ${even}`
+    ];
+  });
+
+  document.getElementById("oddEvenTable").innerHTML =
+    createTable(["Draw", "Odd", "Even", "Odd : Even"], rows);
+}
+
+/* DIVISIBILITY */
+function renderDivisibility() {
+  const divisors = [8, 9, 10, 11, 12];
+
+  const headers = ["Draw", ...divisors.map(d => `÷ ${d}`)];
+
+  const rows = historicalDraws.map((draw, index) => {
+    const row = [index + 1];
+
+    divisors.forEach(divisor => {
+      const matches = draw.filter(n => n % divisor === 0);
+
+      row.push({
+        value: matches.length ? matches.join(", ") : "🔥",
+        className: matches.length ? "hit" : "not-drawn"
+      });
     });
 
-    numberGrid(row,draw);
-    tbody.appendChild(row);
+    return row;
   });
 
-  table.appendChild(tbody);
+  document.getElementById("divTable").innerHTML =
+    createTable(headers, rows);
 }
 
+/* LOWEST AND HIGHEST */
+function renderLowestHighest() {
+  const rows = historicalDraws.map((draw, index) => {
+    const lowest = Math.min(...draw);
+    const highest = Math.max(...draw);
 
-// =====================================
-// DASHBOARD 02
-// =====================================
+    const lowestType = lowest % 2 === 0 ? "Even" : "Odd";
+    const highestType = highest % 2 === 0 ? "Even" : "Odd";
 
-function renderOddEven() {
-  const table=document.getElementById("oddTable");
-  table.innerHTML="";
-
-  if(!historicalDraws.length) return emptyTable("oddTable");
-
-  header(table,[
-    "DRAW","ODD","EVEN",
-    ...Array.from({length:24},(_,i)=>i+1)
-  ]);
-
-  const tbody=document.createElement("tbody");
-
-  historicalDraws.forEach((draw,i)=>{
-    const row=document.createElement("tr");
-
-    const odd=draw.filter(n=>n%2!==0).length;
-    const even=draw.length-odd;
-
-    cell(row,i+1);
-    cell(row,odd,"result");
-    cell(row,even,"result");
-
-    numberGrid(row,draw);
-    tbody.appendChild(row);
+    return [
+      index + 1,
+      `${lowest} (${lowestType})`,
+      `${highest} (${highestType})`
+    ];
   });
 
-  table.appendChild(tbody);
+  document.getElementById("lowHighTable").innerHTML =
+    createTable(["Draw", "Lowest", "Highest"], rows);
 }
 
-
-// =====================================
-// DASHBOARD 03
-// =====================================
-
-function renderExtreme() {
-  const table=document.getElementById("extremeTable");
-  table.innerHTML="";
-
-  if(!historicalDraws.length) return emptyTable("extremeTable");
-
-  header(table,[
-    "LOWEST","HIGHEST",
-    ...Array.from({length:24},(_,i)=>i+1)
-  ]);
-
-  const tbody=document.createElement("tbody");
-
-  historicalDraws.forEach(draw=>{
-    const row=document.createElement("tr");
-
-    const low=Math.min(...draw);
-    const high=Math.max(...draw);
-
-    cell(row,low+" · "+(low%2?"ODD":"EVEN"),"result");
-    cell(row,high+" · "+(high%2?"ODD":"EVEN"),"result");
-
-    numberGrid(row,draw);
-    tbody.appendChild(row);
-  });
-
-  table.appendChild(tbody);
-}
-
-
-// =====================================
-// DASHBOARD 04
-// =====================================
-
+/* SUM */
 function renderSum() {
-  const table=document.getElementById("sumTable");
-  table.innerHTML="";
+  const rows = historicalDraws.map((draw, index) => {
+    const sum = draw.reduce((total, n) => total + n, 0);
 
-  if(!historicalDraws.length) return emptyTable("sumTable");
-
-  header(table,[
-    "LOWEST","HIGHEST","SUM","TYPE",
-    ...Array.from({length:24},(_,i)=>i+1)
-  ]);
-
-  const tbody=document.createElement("tbody");
-
-  historicalDraws.forEach(draw=>{
-    const row=document.createElement("tr");
-
-    const low=Math.min(...draw);
-    const high=Math.max(...draw);
-    const sum=low+high;
-
-    cell(row,low);
-    cell(row,high);
-    cell(row,sum,"result");
-    cell(row,sum%2?"ODD":"EVEN","result");
-
-    numberGrid(row,draw);
-    tbody.appendChild(row);
+    return [
+      index + 1,
+      sum
+    ];
   });
 
-  table.appendChild(tbody);
+  document.getElementById("sumTable").innerHTML =
+    createTable(["Draw", "Sum of 12 numbers"], rows);
 }
 
-
-// =====================================
-// DASHBOARD 05
-// =====================================
-
-function calculateStreaks() {
-  const result={};
-
-  for(let n=1;n<=24;n++) {
-    result[n]=new Array(historicalDraws.length).fill(false);
-
-    let start=0;
-    let length=0;
-
-    for(let i=0;i<historicalDraws.length;i++) {
-      if(historicalDraws[i].includes(n)) {
-        if(length===0) start=i;
-        length++;
-      } else {
-        if(length>=2) {
-          for(let j=start;j<start+length;j++) {
-            result[n][j]=true;
-          }
-        }
-        length=0;
-      }
-    }
-
-    if(length>=2) {
-      for(let j=start;j<start+length;j++) {
-        result[n][j]=true;
-      }
-    }
-  }
-
-  return result;
-}
-
-function renderStreaks() {
-  const table=document.getElementById("streakTable");
-  table.innerHTML="";
-
-  if(!historicalDraws.length) return emptyTable("streakTable");
-
-  header(table,[
-    "DRAW",
-    ...Array.from({length:24},(_,i)=>i+1)
-  ]);
-
-  const streaks=calculateStreaks();
-  const tbody=document.createElement("tbody");
-
-  historicalDraws.forEach((draw,i)=>{
-    const row=document.createElement("tr");
-
-    cell(row,i+1);
-    numberGrid(row,draw,streaks,i);
-
-    tbody.appendChild(row);
-  });
-
-  table.appendChild(tbody);
-}
-
-
-// =====================================
-// REFRESH
-// =====================================
-
+/* UPDATE ALL DASHBOARDS */
 function renderAll() {
-  const total=historicalDraws.length;
-
-  document.getElementById("homeTotal").textContent=total;
-  document.getElementById("inputTotal").textContent=total;
-
-  renderDivisibility();
-  renderOddEven();
-  renderExtreme();
-  renderSum();
+  renderHome();
+  renderInputHistory();
   renderStreaks();
+  renderOddEven();
+  renderDivisibility();
+  renderLowestHighest();
+  renderSum();
 }
 
-createKeypad();
-renderAll();
+/* CROSS-TAB DATABASE UPDATE */
+window.addEventListener("storage", event => {
+  if (event.key === STORAGE_KEY) {
+    refreshDatabase();
+    renderAll();
+  }
+});
 
+/* START */
+refreshDatabase();
+renderKeypad();
+renderAll();
 </script>
 
 </body>
